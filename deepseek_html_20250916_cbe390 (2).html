@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download New Version</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #000000, #000022, #000011, #000000);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .background-rotate {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, #000000 20%, #000033 40%, #000011 60%, #000022 80%, #000000 100%);
+            background-size: 400% 400%;
+            animation: gradientRotate 15s ease infinite;
+            z-index: -2;
+        }
+        
+        @keyframes gradientRotate {
+            0% {
+                background-position: 0% 50%;
+                transform: rotate(0deg);
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+                transform: rotate(360deg);
+            }
+        }
+        
+        .snowflakes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            font-size: 24px;
+            overflow: hidden;
+        }
+        
+        .snowflake {
+            position: absolute;
+            animation: fall linear infinite;
+            opacity: 0.8;
+            user-select: none;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) translateX(20px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            text-align: center;
+            padding: 40px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            box-shadow: 0 0 25px rgba(0, 100, 255, 0.7);
+            max-width: 650px;
+            width: 90%;
+            z-index: 2;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(0, 150, 255, 0.3);
+        }
+        
+        .header {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 100, 255, 0.4);
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #0066ff,
+                         0 0 20px #0066ff,
+                         0 0 40px #0066ff;
+            animation: neon-flicker 2s infinite alternate;
+            color: #4deeea;
+        }
+        
+        @keyframes neon-flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: 0 0 10px #0066ff,
+                             0 0 20px #0066ff,
+                             0 0 40px #0066ff;
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+            }
+        }
+        
+        .message {
+            margin-bottom: 30px;
+            line-height: 1.6;
+            padding: 20px;
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 100, 255, 0.4);
+        }
+        
+        .message p {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+        }
+        
+        .message .highlight {
+            color: #3399ff;
+            text-shadow: 0 0 10px #3399ff,
+                         0 0 20px #3399ff;
+            font-weight: bold;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #0066cc, #0099ff);
+            color: white;
+            font-size: 1.4rem;
+            text-decoration: none;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 153, 255, 0.7),
+                        0 0 30px rgba(0, 102, 204, 0.5);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            z-index: 1;
+            margin: 15px;
+            border: 1px solid rgba(0, 150, 255, 0.5);
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 153, 255, 0.9),
+                        0 0 40px rgba(0, 102, 204, 0.7);
+        }
+        
+        .download-btn:active {
+            transform: translateY(0) scale(1);
+        }
+        
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .download-btn:hover::before {
+            left: 100%;
+        }
+        
+        .icon {
+            margin-right: 10px;
+            animation: spin 4s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            padding: 10px;
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 100, 255, 0.4);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .message p {
+                font-size: 1.1rem;
+            }
+            
+            .download-btn {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.7rem;
+            }
+            
+            .message p {
+                font-size: 1rem;
+            }
+            
+            .download-btn {
+                padding: 10px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-rotate"></div>
+    <div class="snowflakes" id="snowflakes"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Download New Version</h1>
+        </div>
+        
+        <div class="message">
+            <p>Hello user, this app has been <span class="highlight">expired</span>...</p>
+            <p>Download the latest version by clicking on the Download Button below</p>
+        </div>
+        
+        <a href="https://t.me/+rJgsZMgbLvY2MDQ1" class="download-btn" target="_blank">
+            <i class="fas fa-download icon"></i>Download Now
+        </a>
+        
+        <div class="footer">
+            <p>© 2023 App Name. All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        // Create snowfall effect with ❄️ emojis
+        document.addEventListener('DOMContentLoaded', function() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const screenWidth = window.innerWidth;
+            const snowflakeCount = Math.floor(screenWidth / 15);
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                createSnowflake();
+            }
+            
+            function createSnowflake() {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.innerHTML = '❄️';
+                
+                // Random properties for each snowflake
+                const size = Math.random() * 15 + 5; // Reduced size
+                const posX = Math.random() * 100;
+                const delay = Math.random() * 10;
+                const duration = Math.random() * 15 + 15; // Slower animation
+                
+                snowflake.style.fontSize = `${size}px`;
+                snowflake.style.left = `${posX}vw`;
+                snowflake.style.animationDelay = `${delay}s`;
+                snowflake.style.animationDuration = `${duration}s`;
+                snowflake.style.opacity = '0.5'; // Reduced opacity
+                
+                snowflakesContainer.appendChild(snowflake);
+                
+                // Reset snowflake when animation completes
+                snowflake.addEventListener('animationiteration', () => {
+                    snowflake.style.left = `${Math.random() * 100}vw`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
